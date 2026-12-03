@@ -29,13 +29,13 @@
   "homepage": "https://github.com/ssimicro/ssi-logger",
   "dependencies": {
     "@ssimicro/postmodern-syslog": "^3.0.2",
-    "amqplib": "^2.2.0",
+    "amqplib": "^2.4.3",
     "chalk": "^6.0.1",
     "deasync": "^0.1.32",
     "lodash": "^4.18.1",
     "logformat": "^5.0.3",
     "moment": "^2.31.0",
-    "semver": "7.8.5",
+    "semver": "7.8.6",
     "uuid": "^14.0.3"
   },
   "devDependencies": {
