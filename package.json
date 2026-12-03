@@ -1,6 +1,6 @@
 {
   "name": "ssi-logger",
-  "version": "7.0.4",
+  "version": "7.1.0",
   "description": "Simplified logging for node.js modules",
   "main": "ssi-logger.js",
   "directories": {
@@ -28,22 +28,23 @@
   },
   "homepage": "https://github.com/ssimicro/ssi-logger",
   "dependencies": {
-    "amqplib": "^1.0.3",
-    "chalk": "^4.1.0",
+    "@ssimicro/postmodern-syslog": "^3.0.2",
+    "amqplib": "^2.2.0",
+    "chalk": "^6.0.1",
+    "deasync": "^0.1.32",
     "lodash": "^4.18.1",
-    "logformat": "^5.0.2",
-    "@ssimicro/postmodern-syslog": "^3.0.1",
-    "moment": "^2.30.1",
-    "semver": "7.7.4",
-    "uuid": "^9.0.1"
+    "logformat": "^5.0.3",
+    "moment": "^2.31.0",
+    "semver": "7.8.5",
+    "uuid": "^14.0.3"
   },
   "devDependencies": {
     "expect.js": "^0.3.1",
     "jshint": "^2.13.6",
-    "mocha": "^11.7.5"
+    "mocha": "^12.0.3"
   },
   "jshintConfig": {
-    "esversion": 8,
+    "esversion": 11,
     "bitwise": true,
     "curly": true,
     "eqeqeq": true,

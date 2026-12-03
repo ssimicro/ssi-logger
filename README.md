@@ -144,7 +144,7 @@ Setting defaults that are included in every log message:
 
     app.listen(3000);
 
-Convience methods:
+Convenience methods:
 
     log.info('Hello, World!');
     // emits ---> { level: 'INFO', message: 'Hello, World!' }
@@ -402,6 +402,7 @@ The connection is established asynchronously in the transport's `open()`, which 
   - `format`: one of `text`, `json`; default `text`.  `text` sends text log message with all the arguments flattened out into message.  `json` formats the message only those % arguments specified, the remaining unused are pased as JSON.
   - `traceLevel`: 0 = disable, 1 = connection, 2 = verbose; default 0.
   - `chunkSize`: split long messages into messages no longer than `chunkSize`. Default `8192`.
+  - `stripNewlines`: strip `\r` and `\n` characters. Default `true`
 
 Example:
 
@@ -428,6 +429,7 @@ Example:
   - `timestamp`: `true` to prepend ISO 8601 timestamp to all console messages; default `false`.
   - `level`: optional log level where only messages of this level or higher are published (ordered high to low) `EMERG`, `ALERT`, `CRIT`, `ERROR`, `WARN`, `NOTICE`, `INFO`, `DEBUG`; default `DEBUG`.
   - `chunkSize`: split long messages into messages no longer than `chunkSize`. Default `8192`.
+  - `stripNewlines`: strip `\r` and `\n` characters. Default `false`
 
 Logs all messages to the console in the form:
 
@@ -455,6 +457,7 @@ Colors can also be disabled at runtime with the `--no-color` command line option
   - `timeout`: `true` to prepend ISO 8601 timestamp to all console messages; default `true`.
   - `level`: optional log level where only messages of this level or higher are published (ordered high to low) `EMERG`, `ALERT`, `CRIT`, `ERROR`, `WARN`, `NOTICE`, `INFO`, `DEBUG`; default `DEBUG`.
   - `chunkSize`: split long messages into messages no longer than `chunkSize`. Default `8192`.
+  - `stripNewlines`: strip `\r` and `\n` characters. Default `true`
 
 Logs all messages to the console in the form:
 
@@ -480,6 +483,7 @@ Colors can also be disabled at runtime with the `--no-color` command line option
   - `facility`: one of `LOG_AUTH`, `LOG_CRON`, `LOG_DAEMON`, `LOG_KERN`, `LOG_LOCAL0`, `LOG_LOCAL1`, `LOG_LOCAL2`, `LOG_LOCAL3`, `LOG_LOCAL4`, `LOG_LOCAL5`, `LOG_LOCAL6`, `LOG_LOCAL7`, `LOG_LPR`, `LOG_MAIL`, `LOG_NEWS`, `LOG_SYSLOG`, `LOG_USER`, `LOG_UUCP`; default `LOG_LOCAL0`.
   - `level`: one of (ordered high to low) `EMERG`, `ALERT`, `CRIT`, `ERROR`, `WARN`, `NOTICE`, `INFO`, `DEBUG`; default `INFO`.
   - `chunkSize`: split long messages into messages no longer than `chunkSize`. Default `8192`.
+  - `stripNewlines`: strip `\r` and `\n` characters. Default `true`
 
 
 Examples:
@@ -600,6 +604,20 @@ As well as several manual tests:
     node manual-colors-test.js --no-color
     node manual-test.js && tail /var/log/local5.log
     node manual-amqp.js
+
+## Logging Best Practices
+
+- log anything were no change to persistent data nor state was made at the `DEBUG` level. Log messages such as `Getting DB connection` fall into this category.
+- log changes to any persistent data (Create/Update/Delete operations) at the `INFO` level.
+- always include IDs and other references in log messages.
+- use a consistent format so that searches can find things quickly. For example: `NOUN VERB ...` (e.g. `ACCOUNT GET account_id=5000000`).
+- when state is being changed, include the changes in the log message.
+- avoid duplicating log messages as it makes troubleshooting more difficult..
+- log errors in one place, typically at the outermost error handler. Only the caller can decide what is relevant to log. For example, in the error handler middleware in the case of a REST API.
+- use a correlation ID in each log message related to the same request to make execution easier to trace.
+- use the `censor()` feature to censor sensitive information such as credit card numbers, passwords, and keys.
+- think of the person dealing with the problem when constructing error log messages. Consider providing instructions for fixing the problem in the log message and/or re-running failed commands. For example, include a `curl` command in the log message that the troubleshooter can use to re-run a failed request.
+- log actions after they occur.
 
 ## License
 
